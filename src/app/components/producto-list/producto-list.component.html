@@ -19,6 +19,9 @@
   }
   
   @if (!loading && !error) {
+    <div class="producto-actions">
+        <button class="btn-nuevo" routerLink="/productos/form/nuevo">Adicionar producto</button>
+    </div>
     <div class="productos-grid">
       @for (producto of productos; track producto.id) {
         <app-producto-card [producto]="producto"></app-producto-card>

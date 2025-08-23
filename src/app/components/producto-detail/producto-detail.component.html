@@ -1,0 +1,33 @@
+<div class="producto-detail-container">
+  @if (producto$ | async; as producto) {
+    <div class="producto-detail-card">
+      <div class="producto-image">
+        <img [src]="producto.imagen" [alt]="producto.nombre" class="producto-img">
+      </div>
+      
+      <div class="producto-info">
+        <h1 class="producto-nombre">{{ producto.nombre }}</h1>
+        
+        <div class="producto-precio">
+          <span class="precio-label">Precio:</span>
+          <span class="precio-valor">${{ producto.precio | number:'1.2-2' }}</span>
+        </div>
+        
+        <div class="producto-id">
+          <span class="id-label">ID del producto:</span>
+          <span class="id-valor">{{ producto.id }}</span>
+        </div>
+        
+        <div class="producto-actions">
+          <button class="btn-volver" routerLink="/productos">Volver a Productos</button>
+          <button class="btn-comprar" (click)="borrarProducto(producto.id)">Borrar producto</button>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="loading-container">
+      <div class="loading-spinner"></div>
+      <p>Cargando producto...</p>
+    </div>
+  }
+</div>
